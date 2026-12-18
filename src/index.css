@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --color-primary-50: #fef7ee;
+  --color-primary-100: #fdedd6;
+  --color-primary-200: #fad9ad;
+  --color-primary-300: #f6c075;
+  --color-primary-400: #f1a03d;
+  --color-primary-500: #ed8914;
+  --color-primary-600: #e06d0e;
+  --color-primary-700: #bb510f;
+  --color-primary-800: #943f13;
+  --color-primary-900: #773313;
+  --color-warm-50: #fdf8f3;
+  --color-warm-100: #faebe1;
+  --color-warm-200: #f3d2b9;
+  --color-warm-300: #e9b085;
+  --color-warm-400: #dc8852;
+  --color-warm-500: #d06730;
+  --color-warm-600: #c15023;
+  --color-warm-700: #9d3f1e;
+  --color-warm-800: #7e351e;
+  --color-warm-900: #652e1c;
+  --font-family-sans: 'Inter', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    background-color: var(--color-primary-500);
+    color: white;
+    font-weight: 500;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: background-color 0.2s;
+  }
+  .btn-primary:hover {
+    background-color: var(--color-primary-600);
+  }
+  .btn-primary:active {
+    background-color: var(--color-primary-700);
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background-color: var(--color-warm-100);
+    color: var(--color-warm-800);
+    font-weight: 500;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: background-color 0.2s;
+  }
+  .btn-secondary:hover {
+    background-color: var(--color-warm-200);
+  }
+  .btn-secondary:active {
+    background-color: var(--color-warm-300);
+  }
+
+  .input-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-warm-200);
+    transition: all 0.2s;
+  }
+  .input-field:focus {
+    border-color: var(--color-primary-500);
+    box-shadow: 0 0 0 2px var(--color-primary-100);
+    outline: none;
+  }
+
+  .card {
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    border: 1px solid var(--color-warm-100);
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,32 @@
+name: Daily Reading Reminder
+
+on:
+  schedule:
+    # 8:00 PM Colombia time = 1:00 AM UTC (next day)
+    # Colombia is UTC-5, so 20:00 COT = 01:00 UTC
+    - cron: '0 1 * * *'
+  workflow_dispatch: # Permite ejecución manual
+
+permissions:
+  contents: read
+
+jobs:
+  send-reminders:
+    name: Send Daily Reminders
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    
+    steps:
+      - name: Call Supabase Edge Function
+        run: |
+          curl -X POST "${{ secrets.SUPABASE_FUNCTION_URL }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d '{}'
+        env:
+          SUPABASE_FUNCTION_URL: ${{ secrets.SUPABASE_FUNCTION_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      
+      - name: Log Result
+        if: always()
+        run: echo "Daily reminder job completed"
