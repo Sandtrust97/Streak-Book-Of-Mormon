@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <rect width="180" height="180" rx="36" fill="#1B3A5C"/>
+  <!-- Open book icon - centered with comfortable padding for maskable safe zone -->
+  <!-- Book cover left page -->
+  <path d="M52 45 L52 135 Q52 142 59 142 L90 142 Q97 142 97 135 L97 45 Q97 38 90 38 L59 38 Q52 38 52 45" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Book cover right page -->
+  <path d="M90 45 L90 135 Q90 142 97 142 L128 142 Q135 142 135 135 L135 45 Q135 38 128 38 L97 38 Q90 38 90 45" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Spine -->
+  <path d="M90 45 L90 142" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <!-- Page lines on left page -->
+  <path d="M59 68 L84 68" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
+  <path d="M59 87 L84 87" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
+  <path d="M59 106 L84 106" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
+  <path d="M59 124 L84 124" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
+  <!-- Page lines on right page -->
+  <path d="M97 68 L122 68" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
+  <path d="M97 87 L122 87" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
+  <path d="M97 106 L122 106" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
+  <path d="M97 124 L122 124" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
+</svg>
