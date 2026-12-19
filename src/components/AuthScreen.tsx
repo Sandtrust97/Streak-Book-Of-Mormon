@@ -41,14 +41,14 @@ export function AuthScreen() {
   }
 
   return (
-    <div className="min-h-screen bg-warm-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-primary-100 mb-4">
             <BookOpen className="w-10 h-10 text-primary-600" />
           </div>
-          <h1 className="text-3xl font-bold text-warm-900">Racha Libro de Mormón</h1>
-          <p className="text-warm-600 mt-2">
+          <h1 className="text-3xl font-bold text-slate-900">Racha Libro de Mormón</h1>
+          <p className="text-slate-600 mt-2">
             {isSignUp ? 'Crea tu cuenta para comenzar tu racha' : 'Inicia sesión para continuar tu racha'}
           </p>
         </div>
@@ -62,7 +62,7 @@ export function AuthScreen() {
 
           {isSignUp && (
             <div>
-              <label htmlFor="username" className="block text-sm font-medium text-warm-700 mb-1">
+              <label htmlFor="username" className="block text-sm font-medium text-slate-700 mb-1">
                 Nombre de usuario
               </label>
               <input
@@ -79,7 +79,7 @@ export function AuthScreen() {
           )}
 
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-warm-700 mb-1">
+            <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
               Correo electrónico
             </label>
             <input
@@ -96,7 +96,7 @@ export function AuthScreen() {
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-warm-700 mb-1">
+            <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-1">
               Contraseña
             </label>
             <div className="relative">
@@ -114,7 +114,7 @@ export function AuthScreen() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-warm-500 hover:text-warm-700"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700"
                 disabled={loading || authLoading}
               >
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -137,7 +137,7 @@ export function AuthScreen() {
             )}
           </button>
 
-          <p className="text-center text-warm-600 text-sm">
+          <p className="text-center text-slate-600 text-sm">
             {isSignUp ? '¿Ya tienes cuenta?' : '¿No tienes cuenta?'} {' '}
             <button
               type="button"
@@ -153,7 +153,7 @@ export function AuthScreen() {
           </p>
         </form>
 
-        <div className="mt-6 text-center text-xs text-warm-400">
+        <div className="mt-6 text-center text-xs text-slate-500">
           <p>Comparte tu lectura diaria con un amigo</p>
           <p>Mantengan la racha juntos 📖🔥</p>
         </div>

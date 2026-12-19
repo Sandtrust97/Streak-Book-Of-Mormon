@@ -83,10 +83,10 @@ export function Dashboard() {
 
   if (authLoading || streakLoading || logsLoading) {
     return (
-      <div className="min-h-screen bg-warm-50 flex items-center justify-center">
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
         <div className="text-center">
           <Loader2 className="w-10 h-10 animate-spin text-primary-500 mx-auto mb-4" />
-          <p className="text-warm-600">Cargando tu racha...</p>
+          <p className="text-slate-600">Cargando tu racha...</p>
         </div>
       </div>
     )
@@ -95,16 +95,16 @@ export function Dashboard() {
   if (!user) return null
 
   return (
-    <div className="min-h-screen bg-warm-50">
-      <header className="bg-white border-b border-warm-100 px-4 py-3 sticky top-0 z-10">
+    <div className="min-h-screen bg-slate-50">
+      <header className="bg-white border-b border-slate-200 px-4 py-3 sticky top-0 z-10">
         <div className="max-w-2xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-primary-100 flex items-center justify-center">
               <Flame className="w-5 h-5 text-primary-600" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-warm-900">Racha Libro de Mormón</h1>
-              <p className="text-xs text-warm-500">Racha Compartida (Dúo)</p>
+              <h1 className="text-xl font-bold text-slate-900">Racha Libro de Mormón</h1>
+              <p className="text-xs text-slate-500">Racha Compartida (Dúo)</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -114,7 +114,7 @@ export function Dashboard() {
                 className={`p-2 rounded-xl transition-colors ${
                   permission === 'granted'
                     ? 'bg-primary-100 text-primary-600'
-                    : 'bg-warm-100 text-warm-600 hover:bg-warm-200'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
                 title={permission === 'granted' ? 'Notificaciones activadas' : 'Activar recordatorios'}
               >
@@ -123,7 +123,7 @@ export function Dashboard() {
             )}
             <button
               onClick={signOut}
-              className="p-2 rounded-xl bg-warm-100 text-warm-600 hover:bg-warm-200 transition-colors"
+              className="p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors"
               title="Cerrar sesión"
             >
               <LogOut className="w-5 h-5" />
@@ -138,34 +138,34 @@ export function Dashboard() {
             <div className="grid grid-cols-3 gap-4 text-center">
               <div className="p-3 rounded-xl bg-primary-50">
                 <div className="flex items-center justify-center gap-1 mb-1">
-                  <Flame className="w-5 h-5 text-primary-600" />
+                  <Flame className="w-5 h-5 text-amber-500" />
                   <span className="text-sm font-medium text-primary-700">Compartida</span>
                 </div>
                 <div className="text-3xl font-bold text-primary-600">{streak.sharedStreak}</div>
                 <div className="text-xs text-primary-500">días consecutivos</div>
               </div>
-              <div className="p-3 rounded-xl bg-warm-100">
+              <div className="p-3 rounded-xl bg-slate-100">
                 <div className="flex items-center justify-center gap-1 mb-1">
-                  <Heart className="w-5 h-5 text-warm-600" />
-                  <span className="text-sm font-medium text-warm-700">{user.username}</span>
+                  <Heart className="w-5 h-5 text-slate-600" />
+                  <span className="text-sm font-medium text-slate-700">{user.username}</span>
                 </div>
-                <div className="text-3xl font-bold text-warm-700">{streak.userStreak}</div>
-                <div className="text-xs text-warm-500">racha personal</div>
+                <div className="text-3xl font-bold text-slate-700">{streak.userStreak}</div>
+                <div className="text-xs text-slate-500">racha personal</div>
               </div>
-              <div className="p-3 rounded-xl bg-warm-100">
+              <div className="p-3 rounded-xl bg-slate-100">
                 <div className="flex items-center justify-center gap-1 mb-1">
-                  <MessageSquare className="w-5 h-5 text-warm-600" />
-                  <span className="text-sm font-medium text-warm-700">{friend?.username || 'Amigo'}</span>
+                  <MessageSquare className="w-5 h-5 text-slate-600" />
+                  <span className="text-sm font-medium text-slate-700">{friend?.username || 'Amigo'}</span>
                 </div>
-                <div className="text-3xl font-bold text-warm-700">{streak.friendStreak}</div>
-                <div className="text-xs text-warm-500">racha personal</div>
+                <div className="text-3xl font-bold text-slate-700">{streak.friendStreak}</div>
+                <div className="text-xs text-slate-500">racha personal</div>
               </div>
             </div>
           </section>
 
           <section className="card overflow-hidden">
-            <div className="p-4 border-b border-warm-100">
-              <h2 className="text-lg font-semibold text-warm-900 flex items-center gap-2">
+            <div className="p-4 border-b border-slate-200">
+              <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
                 <Camera className="w-5 h-5 text-primary-500" />
                 Prueba de lectura de hoy
               </h2>
@@ -178,8 +178,8 @@ export function Dashboard() {
                     <CheckCircle className="w-5 h-5 text-green-600" />
                   </div>
                   <div>
-                    <p className="font-medium text-warm-900">¡Ya subiste tu lectura de hoy!</p>
-                    <p className="text-sm text-warm-500">{formatTime(todayLog.created_at)} • {todayLog.chapter_reference}</p>
+                    <p className="font-medium text-slate-900">¡Ya subiste tu lectura de hoy!</p>
+                    <p className="text-sm text-slate-500">{formatTime(todayLog.created_at)} • {todayLog.chapter_reference}</p>
                   </div>
                 </div>
                 <img
@@ -188,7 +188,7 @@ export function Dashboard() {
                   className="w-full h-64 object-cover rounded-xl"
                 />
                 {todayLog.reflection && (
-                  <p className="mt-3 text-sm text-warm-600 italic">"{todayLog.reflection}"</p>
+                  <p className="mt-3 text-sm text-slate-600 italic">"{todayLog.reflection}"</p>
                 )}
               </div>
             ) : (
@@ -208,11 +208,11 @@ export function Dashboard() {
                       />
                       <label
                         htmlFor="photo-upload"
-                        className="block w-full h-48 border-2 border-dashed border-warm-200 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-primary-300 hover:bg-primary-50 transition-colors"
+                        className="block w-full h-48 border-2 border-dashed border-slate-200 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-primary-300 hover:bg-primary-50 transition-colors"
                       >
-                        <Image className="w-10 h-10 text-warm-400 mb-2" />
-                        <span className="text-warm-600 font-medium">Toca para tomar foto o elegir de galería</span>
-                        <span className="text-xs text-warm-400 mt-1">Máx. 10MB • JPG, PNG</span>
+                        <Image className="w-10 h-10 text-slate-400 mb-2" />
+                        <span className="text-slate-600 font-medium">Toca para tomar foto o elegir de galería</span>
+                        <span className="text-xs text-slate-400 mt-1">Máx. 10MB • JPG, PNG</span>
                       </label>
                       {previewUrl && (
                         <div className="absolute top-2 right-2">
@@ -240,7 +240,7 @@ export function Dashboard() {
                     )}
 
                     <div>
-                      <label htmlFor="chapter" className="block text-sm font-medium text-warm-700 mb-1">
+                      <label htmlFor="chapter" className="block text-sm font-medium text-slate-700 mb-1">
                         Capítulo leído <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -256,7 +256,7 @@ export function Dashboard() {
                     </div>
 
                     <div>
-                      <label htmlFor="reflection" className="block text-sm font-medium text-warm-700 mb-1">
+                      <label htmlFor="reflection" className="block text-sm font-medium text-slate-700 mb-1">
                         Reflexión (opcional)
                       </label>
                       <textarea
@@ -323,9 +323,9 @@ export function Dashboard() {
           </section>
 
           <section className="card overflow-hidden">
-            <div className="p-4 border-b border-warm-100">
-              <h2 className="text-lg font-semibold text-warm-900 flex items-center gap-2">
-                <Heart className="w-5 h-5 text-warm-500" />
+            <div className="p-4 border-b border-slate-200">
+              <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
+                <Heart className="w-5 h-5 text-slate-500" />
                 Lectura de hoy de {friend?.username || 'tu amigo'}
               </h2>
             </div>
@@ -337,28 +337,28 @@ export function Dashboard() {
                   alt={`Lectura de ${friend?.username}`}
                   className="w-full h-64 object-cover rounded-xl mb-3"
                 />
-                <div className="flex items-center justify-between text-sm text-warm-500 mb-2">
+                <div className="flex items-center justify-between text-sm text-slate-500 mb-2">
                   <span>{friendTodayLog.chapter_reference}</span>
                   <span>{formatTime(friendTodayLog.created_at)}</span>
                 </div>
                 {friendTodayLog.reflection && (
-                  <p className="text-sm text-warm-600 italic bg-warm-50 p-3 rounded-xl">"{friendTodayLog.reflection}"</p>
+                  <p className="text-sm text-slate-600 italic bg-slate-50 p-3 rounded-xl">"{friendTodayLog.reflection}"</p>
                 )}
               </div>
             ) : (
               <div className="p-8 text-center">
-                <div className="w-16 h-16 rounded-full bg-warm-100 flex items-center justify-center mx-auto mb-3">
-                  <Calendar className="w-8 h-8 text-warm-400" />
+                <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3">
+                  <Calendar className="w-8 h-8 text-slate-400" />
                 </div>
-                <p className="text-warm-600 font-medium">Esperando la lectura de hoy de {friend?.username || 'tu amigo'}...</p>
-                <p className="text-sm text-warm-400 mt-1">Cuando suba su foto, aparecerá aquí</p>
+                <p className="text-slate-600 font-medium">Esperando la lectura de hoy de {friend?.username || 'tu amigo'}...</p>
+                <p className="text-sm text-slate-400 mt-1">Cuando suba su foto, aparecerá aquí</p>
               </div>
             )}
           </section>
 
           <section className="card">
-            <div className="p-4 border-b border-warm-100 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-warm-900 flex items-center gap-2">
+            <div className="p-4 border-b border-slate-200 flex items-center justify-between">
+              <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
                 <MessageSquare className="w-5 h-5 text-primary-500" />
                 Historial reciente (7 días)
               </h2>
@@ -383,7 +383,7 @@ export function Dashboard() {
                     .map((log) => (
                       <div
                         key={log.id}
-                        className="flex items-center gap-3 p-3 bg-warm-50 rounded-xl hover:bg-warm-100 transition-colors"
+                        className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl hover:bg-slate-100 transition-colors"
                       >
                         <img
                           src={log.photo_url}
@@ -392,19 +392,19 @@ export function Dashboard() {
                         />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 text-sm">
-                            <span className="font-medium text-warm-900 truncate">
+                            <span className="font-medium text-slate-900 truncate">
                               {log.isUser ? user.username : friend?.username || 'Amigo'}
                             </span>
-                            <span className="text-warm-400">•</span>
-                            <span className="text-warm-500 whitespace-nowrap">
+                            <span className="text-slate-400">•</span>
+                            <span className="text-slate-500 whitespace-nowrap">
                               {formatDateShort(log.log_date)}
                             </span>
                           </div>
-                          <p className="text-sm text-warm-600 truncate">{log.chapter_reference}</p>
+                          <p className="text-sm text-slate-600 truncate">{log.chapter_reference}</p>
                         </div>
                         <div className="text-right">
                           <span className={`text-xs font-medium px-2 py-1 rounded-full ${
-                            log.isUser ? 'bg-primary-100 text-primary-700' : 'bg-warm-100 text-warm-700'
+                            log.isUser ? 'bg-primary-100 text-primary-700' : 'bg-slate-100 text-slate-700'
                           }`}>
                             {log.isUser ? 'Tú' : friend?.username || 'Amigo'}
                           </span>
@@ -413,7 +413,7 @@ export function Dashboard() {
                     ))}
                 </div>
                 {(logs.length === 0 && friendLogs.length === 0) && (
-                  <div className="text-center py-8 text-warm-400">
+                  <div className="text-center py-8 text-slate-400">
                     <Calendar className="w-12 h-12 mx-auto mb-2 opacity-50" />
                     <p>No hay lecturas recientes</p>
                     <p className="text-sm mt-1">¡Comienza tu racha hoy!</p>

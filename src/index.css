@@ -2,26 +2,28 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 @theme {
-  --color-primary-50: #fef7ee;
-  --color-primary-100: #fdedd6;
-  --color-primary-200: #fad9ad;
-  --color-primary-300: #f6c075;
-  --color-primary-400: #f1a03d;
-  --color-primary-500: #ed8914;
-  --color-primary-600: #e06d0e;
-  --color-primary-700: #bb510f;
-  --color-primary-800: #943f13;
-  --color-primary-900: #773313;
-  --color-warm-50: #fdf8f3;
-  --color-warm-100: #faebe1;
-  --color-warm-200: #f3d2b9;
-  --color-warm-300: #e9b085;
-  --color-warm-400: #dc8852;
-  --color-warm-500: #d06730;
-  --color-warm-600: #c15023;
-  --color-warm-700: #9d3f1e;
-  --color-warm-800: #7e351e;
-  --color-warm-900: #652e1c;
+  --color-primary-50: #eff4fa;
+  --color-primary-100: #d6e3f0;
+  --color-primary-200: #aec8df;
+  --color-primary-300: #7aa3c9;
+  --color-primary-400: #4a7fb0;
+  --color-primary-500: #2a6294;
+  --color-primary-600: #1f4d76;
+  --color-primary-700: #1a4164;
+  --color-primary-800: #1b3a5c;
+  --color-primary-900: #15314e;
+  --color-primary-950: #0f1e33;
+  --color-slate-50: #f4f7fb;
+  --color-slate-100: #e8edf5;
+  --color-slate-200: #d0dbe8;
+  --color-slate-300: #a8bccf;
+  --color-slate-400: #809ab5;
+  --color-slate-500: #5f7b9a;
+  --color-slate-600: #4a6480;
+  --color-slate-700: #3e5068;
+  --color-slate-800: #354357;
+  --color-slate-900: #1e2a38;
+  --color-slate-950: #0f1824;
   --font-family-sans: 'Inter', system-ui, sans-serif;
 }
 
@@ -62,25 +64,25 @@ body {
   }
 
   .btn-secondary {
-    background-color: var(--color-warm-100);
-    color: var(--color-warm-800);
+    background-color: var(--color-slate-100);
+    color: var(--color-slate-700);
     font-weight: 500;
     padding: 0.75rem 1.5rem;
     border-radius: 0.75rem;
     transition: background-color 0.2s;
   }
   .btn-secondary:hover {
-    background-color: var(--color-warm-200);
+    background-color: var(--color-slate-200);
   }
   .btn-secondary:active {
-    background-color: var(--color-warm-300);
+    background-color: var(--color-slate-300);
   }
 
   .input-field {
     width: 100%;
     padding: 0.75rem 1rem;
     border-radius: 0.75rem;
-    border: 1px solid var(--color-warm-200);
+    border: 1px solid var(--color-slate-200);
     transition: all 0.2s;
   }
   .input-field:focus {
@@ -93,7 +95,7 @@ body {
     background-color: white;
     border-radius: 1rem;
     box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    border: 1px solid var(--color-warm-100);
+    border: 1px solid var(--color-slate-200);
     overflow: hidden;
   }
 }
