@@ -26,15 +26,29 @@ export function AuthScreen() {
           return
         }
         result = await signUp(email, password, username.trim())
+        
+        if (result.needsEmailConfirmation) {
+          setError('Cuenta creada. Revisa tu correo para confirmar tu email.')
+          // Reset form fields but keep email for easy sign-in
+          setUsername('')
+          setPassword('')
+          setLoading(false)
+          return
+        }
       } else {
         result = await signIn(email, password)
       }
 
       if (result.error) {
         setError(result.error.message)
+      } else if (isSignUp) {
+        // Sign up successful and no email confirmation needed (instant sign-in)
+        setUsername('')
+        setPassword('')
+        setEmail('')
       }
     } catch (err) {
-      setError('Ocurrió un error inesperado')
+      setError(err instanceof Error ? err.message : 'Ocurrió un error inesperado')
     } finally {
       setLoading(false)
     }

@@ -12,7 +12,7 @@ interface AuthState {
 }
 
 interface AuthContextType extends AuthState {
-  signUp: (email: string, password: string, username: string) => Promise<{ error: Error | null }>
+  signUp: (email: string, password: string, username: string) => Promise<{ error: Error | null; needsEmailConfirmation?: boolean }>
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>
   signOut: () => Promise<void>
   refreshProfile: () => Promise<void>
@@ -126,16 +126,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signUp = async (email: string, password: string, username: string) => {
     setState(prev => ({ ...prev, loading: true, error: null }))
-    const { error } = await supabase.auth.signUp({ email, password, options: { data: { username } } })
+    const { error, data } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { username },
+        emailRedirectTo: `${window.location.origin}/auth/callback`
+      }
+    })
     setState(prev => ({ ...prev, loading: false }))
-    return { error }
+    
+    // If signUp succeeds but user needs to confirm email (data.user exists but no session)
+    const needsEmailConfirmation = !error && data?.user && !data?.session
+    
+    return { error: error ? new Error(error.message) : null, needsEmailConfirmation: needsEmailConfirmation || undefined }
   }
 
   const signIn = async (email: string, password: string) => {
     setState(prev => ({ ...prev, loading: true, error: null }))
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     setState(prev => ({ ...prev, loading: false }))
-    return { error }
+    return { error: error ? new Error(error.message) : null }
   }
 
   const signOut = async () => {
